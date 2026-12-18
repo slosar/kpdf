@@ -145,10 +145,10 @@ def display_image_kitty(image_path: str):
         image_path: Path to image file
     """
     try:
-        # Use kitty's icat kitten to display the image
-        # Use --fit width to scale image to fit terminal width
+        # Stream the image because the temporary file is removed when kpdf exits
         subprocess.run(
-            ['kitty', '+kitten', 'icat', '--fit', 'width', image_path],
+            ['kitty', '+kitten', 'icat', '--fit', 'width',
+             '--transfer-mode', 'stream', image_path],
             check=True,
             timeout=10
         )
